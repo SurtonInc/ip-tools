@@ -18,7 +18,7 @@ A collection of Python tools for IP address resolution and network diagnostics. 
 ## Requirements
 
 - Python 3.12+
-- [Poetry](https://python-poetry.org/) for dependency management
+- [uv](https://docs.astral.sh/uv/) for dependency management
 
 ## Installation
 
@@ -27,9 +27,9 @@ A collection of Python tools for IP address resolution and network diagnostics. 
    git clone <repo-url>
    cd ip-tools
    ```
-2. Install dependencies with Poetry:
+2. Install dependencies with uv:
    ```sh
-   poetry install
+   uv sync
    ```
 
 ## Usage
@@ -39,12 +39,12 @@ A collection of Python tools for IP address resolution and network diagnostics. 
 Get IPs for your MongoDB cluster:
 
 ```sh
-poetry run python get_mongo_cluster_ips.py <cluster-url>
+uv run python get_mongo_cluster_ips.py <cluster-url>
 ```
 
 Example:
 ```sh
-poetry run python get_mongo_cluster_ips.py cluster0.mongodb.net
+uv run python get_mongo_cluster_ips.py cluster0.mongodb.net
 ```
 
 Output:
@@ -57,22 +57,22 @@ Output:
 Resolve any hostname to IP addresses:
 
 ```sh
-poetry run python ip_resolver.py <hostname>
+uv run python ip_resolver.py <hostname>
 ```
 
 Examples:
 ```sh
 # Single hostname
-poetry run python ip_resolver.py google.com
+uv run python ip_resolver.py google.com
 
 # Multiple hostnames
-poetry run python ip_resolver.py google.com amazon.com cloudflare.com
+uv run python ip_resolver.py google.com amazon.com cloudflare.com
 
 # AWS RDS endpoint
-poetry run python ip_resolver.py wvains.cluster-cavfm4tkbkmt.us-east-1.rds.amazonaws.com
+uv run python ip_resolver.py wvains.cluster-cavfm4tkbkmt.us-east-1.rds.amazonaws.com
 
 # Verbose mode (shows canonical names)
-poetry run python ip_resolver.py -v example.com
+uv run python ip_resolver.py -v example.com
 ```
 
 Output formats:
